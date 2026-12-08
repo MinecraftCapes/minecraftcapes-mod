@@ -107,8 +107,7 @@ public class DownloadManager {
     }
 
     /** Loads and prepares one hash on a worker, tracking native memory until upload or shutdown. */
-    private static void prepareTexture(String url, String type, String hash, String key,
-                                       CompletableFuture<SharedTexture> future) {
+    private static void prepareTexture(String url, String type, String hash, String key, CompletableFuture<SharedTexture> future) {
         if (closed) return;
         try {
             NativeImage image = downloadOrLoad(url, type, hash);
@@ -144,8 +143,7 @@ public class DownloadManager {
     }
 
     /** Publishes a texture only after every frame has been registered on the client thread. */
-    private static synchronized void registerTexture(String key, CompletableFuture<SharedTexture> future,
-                                                     SharedTexture.Prepared prepared) {
+    private static synchronized void registerTexture(String key, CompletableFuture<SharedTexture> future, SharedTexture.Prepared prepared) {
         if (closed) return; // Shutdown already closed all pending images.
         PENDING_UPLOADS.remove(prepared);
         try {
